@@ -1,0 +1,51 @@
+name: compliance
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  repository-compliance:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Required files
+        run: |
+          set -euo pipefail
+          test -f README.md
+          test -f LICENSE
+          test -f licenses/NOTICE.txt
+          test -f MAINTAINERS
+
+      - name: License text check
+        run: |
+          set -euo pipefail
+          grep -q "GNU GENERAL PUBLIC LICENSE" LICENSE
+          grep -q "Version 3, 29 June 2007" LICENSE
+
+      - name: Secret scan
+        run: |
+          set -euo pipefail
+          if git grep -nIE '(BEGIN (RSA|OPENSSH|EC|DSA) PRIVATE KEY|ghp_[A-Za-z0-9_]{20,}|github_pat_[A-Za-z0-9_]{20,}|sk-[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|WANDB_API_KEY=[^<]|HF_TOKEN=[^<]|HUGGINGFACE_HUB_TOKEN=[^<])' -- ':!LICENSE' ':!.github/workflows/compliance.yml'; then
+            exit 1
+          fi
+
+      - name: Check for local paths and tokens
+        run: |
+          set -euo pipefail
+          if git grep -nEI '(internal[ _-]?ip|auth[ _-]?token|/home/[^/]+/|/Users/[^/]+/)' -- README.md openbridge ':!*.obj' ':!*.STL'; then
+            exit 1
+          fi
+
+      - name: Training component check
+        run: |
+          set -euo pipefail
+          test ! -e .gitmodules
+          test -f pyproject.toml
+          test -f uv.lock
+          test -f openbridge/mini3_mjlab/walk.py
+          test -f openbridge/mini3_mjlab/dance.py
+          test -z "$(git ls-files -- '*.sh')"
+          python3 -m compileall -q openbridge

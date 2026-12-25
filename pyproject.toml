@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=77.0.3", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mini3-mjlab"
+version = "0.1.0"
+description = "Mini3 Daisy normal walking and dance training on mjlab"
+license-files = ["LICENSE", "licenses/*.txt"]
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "mjlab==1.3.0",
+    "mujoco==4.0.0",
+    "mujoco-warp==4.0.0",
+    "torch==2.10.*",
+    "warp-lang==1.17.0",
+    "numpy==2.5.1",
+    "scipy==1.18.1",
+]
+
+[project.scripts]
+mini3-train = "mini3_mjlab.train:main"
+mini3-play = "mini3_mjlab.play:main"
+mini3-sim2sim = "mini3_mjlab.sim2sim:main"
+
+[tool.setuptools.packages.find]
+where = ["openbridge"]
+include = ["mini3_mjlab*"]
+
+[tool.setuptools.package-data]
+mini3_mjlab = [
+    "assets/mini3_develop_v2/mjcf/*.xml",
+    "assets/mini3_develop_v2/urdf/*.urdf",
+    "assets/mini3_develop_v2/meshes/*.STL",
+    "assets/mini3_develop_v2/meshes/*.obj",
+]
