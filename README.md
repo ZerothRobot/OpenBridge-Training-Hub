@@ -52,6 +52,14 @@ ONNX 输出 21 维原始动作。训练和回放会在计算关节目标角后�
 
 ONNX returns 21 raw actions. Training and playback call [`project_targets_`](openbridge/mini3_mjlab/ankle_limits.py) on each ankle’s pitch and roll targets before command delay. Apply the same projection when running ONNX separately.
 
+## 机器人模型 / Robot Model
+
+Mini3 Daisy 的 21 自由度机器人 URDF 模型可通过以下链接获取。
+
+The 21-DOF Mini3 Daisy robot URDF model is available at the link below.
+
+[Mini3 Daisy URDF](https://github.com/ZerothRobot/OpenBridge-Training-Hub/tree/main/openbridge/mini3_mjlab/assets/mini3_develop_v2/urdf)
+
 ## 许可 / License
 
 [GPL-3.0](LICENSE) · [第三方声明与模型来源 / Third-party notices and model attribution](licenses/NOTICE.txt)
